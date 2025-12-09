@@ -1,0 +1,45 @@
+Update electron-builder.yml for publishing to GitHub Releases with auto-updater:
+
+```yaml
+appId: com.braziliano.sales
+productName: "Braziliano Sales"
+files:
+  - dist/**
+  - electron/dist/**
+  - package.json
+directories:
+  buildResources: build
+  output: dist
+
+publish:
+  provider: github
+  owner: your-org
+  repo: your-repo
+
+win:
+  target: nsis
+mac:
+  target: dmg
+linux:
+  target: AppImage
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+```
+
+Usage example (on your machine):
+
+1. Tag a release:
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+2. GitHub Actions will automatically build and publish installers to GitHub Releases.
+
+3. Users will see auto-update notifications in the app when a new release is available.
+
+For more info, see:
+- https://www.electron.build/auto-update
+- https://github.com/electron-userland/electron-builder
